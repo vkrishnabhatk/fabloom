@@ -90,7 +90,9 @@ jobs:
       - name: no GPL-family licences in runtime dependencies
         run: |
           uv sync --frozen --no-dev --extra batfish --extra eval --extra web
-          uv run --no-sync --with pip-licenses pip-licenses --partial-match \
+          # Below 6: that release matches the full licence text, so BSD pandas fails on the
+          # words "unlike the GPL" in a bundled notice.
+          uv run --no-sync --with 'pip-licenses<6' pip-licenses --partial-match \
             --fail-on="GPL;AGPL" --ignore-packages pip-licenses prettytable wcwidth
 
   verifier-image:

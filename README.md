@@ -11,6 +11,11 @@ until every check passes, or you get an honest report of what could not be fixed
 **Live demo: [fabloom.dev](https://fabloom.dev).** Type a request, watch the run, read the
 verified configs. A run costs about one cent in model calls.
 
+> **Nebius x NVIDIA Global AI Hackathon:** the submitted version is
+> [v0.2.3](https://github.com/vkrishnabhatk/fabloom/releases/tag/v0.2.3). `main` and the live
+> demo have moved on since. v0.2.3 calls Nemotron 3 Nano and Super, which Token Factory
+> scheduled for retirement on 9 Nov 2026, so use v0.2.4 or later for live runs.
+
 ## How it works
 
 ```

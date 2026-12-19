@@ -4,7 +4,8 @@
 
 Accepted — 2026-09-30. IDs and prices confirmed against Token Factory on 2026-10-22 (see
 Findings). The `nano` and `super` models changed on 2026-11-05, when Token Factory retired
-them: see [ADR-0010](ADR-0010-nemotron-3.5-migration.md).
+them: see [ADR-0010](ADR-0010-nemotron-3.5-migration.md). `ultra` was removed on 2026-12-19 for
+the same reason: see [ADR-0011](ADR-0011-ultra-retired.md).
 
 ## Context
 

@@ -24,7 +24,7 @@ request ──► planner (Nemotron Lightning) ──► intent JSON
             deterministic compiler   ──► checks
             generator (Nemotron Super-VL) ──► per-device configs
             pre-lint gate ──► Batfish ──► report ──┐
-            repairer (Super-VL, escalating to Ultra) ◄┘ until pass or budget/rounds exhausted
+            repairer (Super-VL) ◄──────────────────┘ until pass or budget/rounds exhausted
             explainer (Lightning) ──► plain-language summary
 ```
 
@@ -43,7 +43,7 @@ ground-truth intent, one run per arm and scenario, at Token Factory list prices.
 
 **Nemotron 3.5, from v0.2.4.** Token Factory retires Nemotron 3 Nano and Super on 9 Nov
 2026, so Fabloom now runs Nemotron 3.5 Lightning (planner, explainer) and Super-VL
-(generator, repairer), with Ultra unchanged. Both benchmarks were re-run on 4 Nov
+(generator, repairer). Both benchmarks were re-run on 4 Nov
 ([ADR-0010](docs/decisions/ADR-0010-nemotron-3.5-migration.md)):
 
 | Arm | v0.1, first pass → final | Vendors, first pass → final | $/scenario (v0.1 / vendors) |
@@ -52,6 +52,10 @@ ground-truth intent, one run per arm and scenario, at Token Factory list prices.
 | **Fabloom routed** (Super-VL, escalating to Ultra) | 41 → **49/49 (100%)** | 20 → **25/25 (100%)** | $0.0096 / $0.0109 |
 
 Reports: [v0.1](docs/benchmark/v0.1-nemotron35.md), [vendors](docs/benchmark/vendors-v0.1-nemotron35.md).
+Token Factory retires Ultra on 21 Dec 2026, so from v0.2.6 Super-VL makes every repair. That is
+the first row of the table, and the second never called Ultra either: each failure was fixed in
+the first repair round ([ADR-0011](docs/decisions/ADR-0011-ultra-retired.md)).
+
 Getting there took two tries: with the old 12,000-token output cap Super-VL's reasoning
 truncated every 10-device fabric (routed 20/25 on the vendor set), and with its reasoning
 switched off it lost every SONiC repair. The tables below measured the retired models and
@@ -103,15 +107,14 @@ request, such as a filter on FRR, are reported as *not verifiable*, never as pas
 
 | Piece | Where it runs |
 |---|---|
-| All model calls: Nemotron 3.5 Lightning and Super-VL, Nemotron 3 Ultra | [Nebius Token Factory](https://tokenfactory.nebius.com), OpenAI-compatible API; model IDs, prices and routing in `conf/models.yaml` |
+| All model calls: Nemotron 3.5 Lightning and Super-VL | [Nebius Token Factory](https://tokenfactory.nebius.com), OpenAI-compatible API; model IDs, prices and routing in `conf/models.yaml` |
 | The live demo: Caddy, the app and Batfish | One CPU VM on Nebius AI Cloud with `docker compose` |
 | Vendor documentation links | [Tavily](https://tavily.com), searching only the vendors' own documentation sites |
 
 A run makes three model calls when the first draft passes (Lightning plans, Super-VL writes,
-Lightning explains) and one more per repair round, up to three, with Ultra taking over a
-repair that Super-VL could not finish. Where Token Factory made the difference:
+Lightning explains) and one more per repair round, up to three. Where Token Factory made the difference:
 
-- **Three Nemotron sizes behind one endpoint**, so each step gets the model it needs and
+- **Two Nemotron sizes behind one endpoint**, so each step gets the model it needs and
   routing is configuration, not code. The benchmarks measured that choice.
 - **Strict JSON-schema output** for the planner, so its intent is parsed, never scraped.
 - **Model IDs and prices from the API**; `fabloom doctor` checks every configured model
@@ -165,8 +168,8 @@ runs read-only. Configuration, the benchmark commands and deployment are in
 - **A Fabloom model**: a small model fine-tuned for this task and benchmarked on the same 74
   scenarios against Nemotron, for a local mode where configs never leave the network.
 - **Routed by verification**: the small model writes first; when Batfish rejects its
-  configs, a larger model repairs them. The verifier decides when to escalate, as it does
-  from Super-VL to Ultra today.
+  configs, a larger model repairs them. The verifier decides when to escalate; the rule is in
+  place, but has had no larger Nemotron to call since Ultra retired.
 - **Any provider**: per-model endpoints for any OpenAI-compatible server (vLLM, Ollama,
   Hugging Face) and a bring-your-own-key option for hosted models such as Claude or GPT, with
   the key used for one run and never stored.

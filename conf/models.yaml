@@ -9,6 +9,9 @@
 # 4 Nov 2026: Token Factory retires Nemotron 3 Nano and Super on 9 Nov. The slots keep their
 # names; Nano became Nemotron 3.5 Lightning and Super became Nemotron 3.5 Super-VL, both
 # re-checked the same way (same base URL, same prices, 1M context).
+#
+# 19 Dec 2026: Token Factory retires Nemotron 3 Ultra on 21 Dec, so Super-VL takes the escalated
+# repairs too (ADR-0011).
 
 models:
   nano:
@@ -33,19 +36,12 @@ models:
     # super-repair failed all five SONiC scenarios; thinking on with room passed 25/25.
     max_output_tokens: 32000
     temperature: 0.2          # Super-VL advertises no sampling parameters; likely ignored
-  ultra:
-    id: nvidia/Nemotron-3-Ultra-550b-a55b
-    usd_per_m_input: 1.00
-    usd_per_m_output: 3.00
-    price_verified: true
-    max_output_tokens: 12000
-    temperature: 0.2
 
 roles:
   planner: nano
   generator: super
   repairer: super
-  repairer_escalated: ultra
+  repairer_escalated: super   # no larger Nemotron is left on Serverless (ADR-0011)
   explainer: nano
 
 # Escalate to repairer_escalated only on repeated failure.

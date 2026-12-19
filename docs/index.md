@@ -22,7 +22,7 @@ request ──► planner (Nemotron Lightning) ──► intent JSON
             deterministic compiler   ──► checks
             generator (Nemotron Super-VL) ──► per-device configs
             pre-lint gate ──► Batfish ──► report ──┐
-            repairer (Super-VL, escalating to Ultra) ◄┘ until pass or budget/rounds exhausted
+            repairer (Super-VL) ◄──────────────────┘ until pass or budget/rounds exhausted
             explainer (Lightning) ──► plain-language summary
 ```
 
@@ -34,9 +34,10 @@ what this release targets. **L0** means nothing could be checked.
 
 ## Results in one line
 
-Routed Nemotron passed 47 of 49 FRR and EOS fabrics, matching Ultra alone at about
+In October 2026, with Nemotron 3, the routed product passed 47 of 49 FRR and EOS fabrics, matching Ultra alone at about
 two-thirds of its cost, and 25 of 25 on Junos, NX-OS, IOS-XE, IOS-XR and SONiC, where Ultra
-alone passed 20. How that was measured, and how far to trust it, is in
+alone passed 20. With Nemotron 3.5 it passes all 74, and no longer needs Ultra, which Token
+Factory retires on 21 December. How that was measured, and how far to trust it, is in
 [Benchmark](benchmark/index.md).
 
 ## Where to go next
@@ -45,4 +46,5 @@ alone passed 20. How that was measured, and how far to trust it, is in
 - [Benchmark](benchmark/index.md): what is measured, the results and their limits
 - [Decisions](decisions/ADR-0001-verification-independence.md): the architecture decision records,
   including [more platforms](decisions/ADR-0009-more-platforms.md) and the
-  [Nemotron 3.5 migration](decisions/ADR-0010-nemotron-3.5-migration.md)
+  [Nemotron 3.5 migration](decisions/ADR-0010-nemotron-3.5-migration.md) and
+  [Ultra's retirement](decisions/ADR-0011-ultra-retired.md)

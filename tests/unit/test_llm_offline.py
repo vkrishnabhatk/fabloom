@@ -100,7 +100,6 @@ def test_router_escalates_only_on_repeated_failure(router: ModelRouter) -> None:
     assert router.repairer(2, _failed(Severity.HIGH)) is ModelRole.REPAIRER
     assert router.repairer(2, _failed(Severity.CRITICAL)) is ModelRole.REPAIRER_ESCALATED
     assert router.repairer(3, _failed(Severity.LOW)) is ModelRole.REPAIRER_ESCALATED
-    assert "Ultra" in router.spec(ModelRole.REPAIRER_ESCALATED).id
 
 
 def test_router_rejects_incomplete_config(models: ModelsConfig) -> None:

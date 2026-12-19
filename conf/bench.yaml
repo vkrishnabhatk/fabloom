@@ -19,10 +19,6 @@ arms:
     description: Super writes the configs once; no repair.
     roles: {generator: super}
     max_repair_rounds: 0
-  ultra-raw:
-    description: Ultra writes the configs once; no repair.
-    roles: {generator: ultra}
-    max_repair_rounds: 0
   super-repair:
     description: Super writes, Batfish verifies, Super repairs; never escalates.
     roles: {generator: super, repairer: super, repairer_escalated: super}
@@ -31,7 +27,9 @@ arms:
     roles: {generator: super, repairer: super, repairer_escalated: super}
     grounding: true
   routed:
-    description: The product's routing from conf/models.yaml, Ultra on repeated failure.
+    # Same routing as super-repair since Ultra retired (ADR-0011); kept so reports and the
+    # baseline stay comparable, and for the next model that takes repairer_escalated.
+    description: The product's routing from conf/models.yaml.
     roles: {}
 
 gates:

@@ -24,7 +24,7 @@ from fabloom.agent import (
 from fabloom.agent.events import EVENTS_FILE, new_run_id
 from fabloom.agent.explain import deterministic_explanation
 from fabloom.agent.state_machine import _Run
-from fabloom.config import ModelSpec, RunConfig
+from fabloom.config import ModelsConfig, ModelSpec, RunConfig
 from fabloom.contracts import (
     CheckSet,
     FabricPlan,
@@ -131,9 +131,12 @@ async def test_explain_with_model_off_spends_nothing_on_the_explanation(
 async def test_exhausts_after_max_rounds_with_deterministic_fallback(
     frr_intent: Intent,
     frr_fabric: FabricPlan,
-    router: ModelRouter,
+    models: ModelsConfig,
     runs_dir: Path,
 ) -> None:
+    # Both repair roles share a model in conf/, so give the escalated one its own here.
+    roles = {**models.roles, ModelRole.REPAIRER_ESCALATED: "nano"}
+    router = ModelRouter(models.model_copy(update={"roles": roles}))
     rc = RunConfig(budget=RunBudget(max_repair_rounds=2, max_usd=1.0))
     good = _blocks(frr_intent, frr_fabric)
     script = [
@@ -149,7 +152,7 @@ async def test_exhausts_after_max_rounds_with_deterministic_fallback(
     assert "2 repair rounds used" in result.explanation
     assert "3 still fail" in result.explanation
     # round 2 had a critical failure -> escalated repairer
-    assert client.calls[2][0] == router.spec(ModelRole.REPAIRER_ESCALATED).id
+    assert [c[0] for c in client.calls[1:3]] == [models.models[m].id for m in ("super", "nano")]
 
 
 async def test_identical_candidates_are_not_reverified(

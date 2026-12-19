@@ -111,7 +111,7 @@ async def test_bench_measures_what_each_arm_does(
     for arm in ("super-repair", "routed"):
         assert (s[arm].first_passed, s[arm].passed) == (n - eos, n)
         assert s[arm].mean_repair_rounds == pytest.approx(eos / n)
-        assert s[arm].escalated_runs == 0  # one round fixes it; Ultra is never needed
+        assert s[arm].escalated_runs == 0  # one round fixes it
 
     assert not results.incomplete
     assert results.meta.arms["nano-raw"].models["generator"] == models.models["nano"].id

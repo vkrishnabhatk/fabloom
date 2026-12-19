@@ -8,10 +8,10 @@ the configs ([ADR-0007](../decisions/ADR-0007-benchmark-harness.md)).
 
 | Arm | What it isolates |
 |---|---|
-| `nano-raw`, `super-raw`, `ultra-raw` | one model, one attempt, no repair |
+| `nano-raw`, `super-raw`, `ultra-raw` | one model, one attempt, no repair (`ultra-raw` was removed when Ultra retired, [ADR-0011](../decisions/ADR-0011-ultra-retired.md)) |
 | `super-repair` | the verify-and-repair loop; its first-pass rate is the verify-only result |
 | `super-repair-grounding` | the same plus vendor-doc grounding: the only difference, so the grounding gate measures grounding alone |
-| `routed` | the product's routing, escalating to Ultra on repeated failure |
+| `routed` | the product's routing; every result below escalated to Ultra on repeated failure, from v0.2.6 it routes like `super-repair` |
 
 Every number in a report is derived from run event logs. `fabloom bench report` rebuilds a
 report from a bench directory without a model call. Pass rates carry 95% Wilson intervals,

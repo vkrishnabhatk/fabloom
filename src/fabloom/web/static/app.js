@@ -24,7 +24,7 @@ const PLATFORMS = {
 };
 
 // Keeps the version: gallery runs from before 9 Nov 2026 used Nemotron 3 Nano and Super,
-// newer runs Nemotron 3.5 Lightning and Super-VL (ADR-0010).
+// newer runs Nemotron 3.5 Lightning and Super-VL (ADR-0010); Ultra retired on 21 Dec (ADR-0011).
 function modelName(id) {
   const m = /nemotron-(3(?:[._]5)?)-(nano|super|ultra|lightning)(-vl)?/i.exec(id || "");
   if (!m) return id;
@@ -59,7 +59,7 @@ function describe(e) {
         planner: "planned the fabric",
         generator: "wrote the configs",
         repairer: "repaired the failing configs",
-        repairer_escalated: "took over the repair",
+        repairer_escalated: "repaired what was still failing",
         explainer: "wrote the explanation",
       }[e.role] || e.role;
       return { cls: "t-model", title: modelName(e.model) + " " + what,

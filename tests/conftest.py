@@ -50,6 +50,17 @@ def runs_dir(tmp_path: Path) -> Path:
 
 
 @pytest.fixture(autouse=True)
+def _no_real_search_key(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep a developer's .env key out of offline tests: the CLI builds its own Tavily client,
+    so with a key present `generate` searched for real, and the disk cache hid it on reruns."""
+    if request.node.get_closest_marker("llm") or request.node.get_closest_marker("sandbox"):
+        return
+    # Blank, not deleted: the environment outranks .env, and Settings reads blank as unset.
+    monkeypatch.setenv("FABLOOM_TAVILY_API_KEY", "")
+    monkeypatch.setenv("TAVILY_API_KEY", "")
+
+
+@pytest.fixture(autouse=True)
 def _reset_structlog() -> Iterator[None]:
     yield
     structlog.reset_defaults()

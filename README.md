@@ -108,7 +108,7 @@ request, such as a filter on FRR, are reported as *not verifiable*, never as pas
 | Piece | Where it runs |
 |---|---|
 | All model calls: Nemotron 3.5 Lightning and Super-VL | [Nebius Token Factory](https://tokenfactory.nebius.com), OpenAI-compatible API; model IDs, prices and routing in `conf/models.yaml` |
-| The live demo: Caddy, the app and Batfish | One CPU VM on Nebius AI Cloud with `docker compose` |
+| The live demo: Caddy, the app and Batfish | One Arm VM with `docker compose`: Oracle Cloud's free tier since 22 Dec 2026, a Nebius AI Cloud VM before that |
 | Vendor documentation links | [Tavily](https://tavily.com), searching only the vendors' own documentation sites |
 
 A run makes three model calls when the first draft passes (Lightning plans, Super-VL writes,

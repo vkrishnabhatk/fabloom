@@ -60,12 +60,18 @@ then the app, then a pinned Batfish.
 
 ## Deploying
 
-The demo at [fabloom.dev](https://fabloom.dev) runs on one CPU VM on Nebius AI Cloud
-(2 vCPU, 8 GiB, Ubuntu 24.04, 30 GiB disk), about $1.60 a day. Any Linux host with Docker
-works the same way:
+Since 22 Dec 2026 the demo at [fabloom.dev](https://fabloom.dev) runs on one Arm VM in
+Oracle Cloud's Always Free tier (Ampere A1: 2 OCPU, 12 GB, Ubuntu 26.04, 50 GB disk), which
+costs nothing within the free allowance. Before that it ran on a Nebius AI Cloud CPU VM
+(2 vCPU, 8 GiB, Ubuntu 24.04), about $1.60 a day. The stack runs natively on arm64: Caddy and
+the pinned Batfish image both publish arm64 builds, and the app image builds on the host.
+All 74 reference configs passed every check on the Arm host's Batfish
+(`scripts/check_references.py`, 22 Dec 2026). Any Linux host with Docker works the same way:
 
 1. Open ports 22, 80 and 443 only. Batfish and the app are not published; Caddy is the only
-   door.
+   door. On Oracle Cloud, open 80 and 443 twice: in the subnet's security list and in the
+   host's own iptables rules, which reject everything but SSH by default. Leave `ufw` off
+   there; Oracle warns that it can stop its Ubuntu images from booting.
 2. Point an `A` record at the host. Leave any CDN proxy off: the rate limit keys on the
    visitor's address, and a proxy that cuts idle connections breaks the live event stream.
 3. Copy the repository and create `.env` next to `docker-compose.yml`, readable only by the
